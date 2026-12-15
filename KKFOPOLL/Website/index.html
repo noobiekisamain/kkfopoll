@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="newyear.css">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -26,6 +27,7 @@
     <button class="lang" data-lang="en" aria-label="English"><img src="flag-en.png" alt=""></button>
     <button class="lang" data-lang="de" aria-label="Deutsch"><img src="flag-de.png" alt=""></button>
   </div>
+  <div class="ny-tag" id="nyTag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg><span></span></div>
   <button class="signin-btn" id="signInOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-t="signIn"></span></button>
 </header>
 
@@ -130,6 +132,7 @@
     <span class="ch" style="--i:0">K</span><span class="ch" style="--i:1">K</span><span class="ch" style="--i:2">F</span><span class="ch" style="--i:3">O</span><span class="ch hl r" style="--i:4">P</span><span class="ch hl o" style="--i:5"><b>O</b><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle class="eye" cx="44" cy="52" r="7"/><circle class="eye" cx="76" cy="52" r="7"/><path class="mouth" d="M38 72q22 24 44 0"/></svg></span><span class="ch hl y" style="--i:6">L</span><span class="ch hl g" style="--i:7">L</span>
   </div>
   <div class="logo-line"><i></i></div>
+  <div class="ny-year">2027</div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -139,5 +142,6 @@
 <script src="i18n.js"></script>
 <script src="wheel.js"></script>
 <script src="app.js"></script>
+<script src="newyear.js"></script>
 </body>
 </html>
