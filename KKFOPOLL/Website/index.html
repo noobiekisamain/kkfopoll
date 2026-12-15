@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>KKFOPOLL</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KKFOPOLL">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="top">
+  <div class="langs" id="langs" role="group" aria-label="Language">
+    <button class="lang" data-lang="da" aria-label="Dansk"><img src="flag-da.png" alt=""></button>
+    <button class="lang" data-lang="en" aria-label="English"><img src="flag-en.png" alt=""></button>
+    <button class="lang" data-lang="de" aria-label="Deutsch"><img src="flag-de.png" alt=""></button>
+  </div>
+  <button class="signin-btn" id="signInOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-t="signIn"></span></button>
+</header>
+
+<main id="app">
+  <section class="screen" id="scrGrade">
+    <h1 data-t="gradeTitle"></h1>
+    <p class="sub" data-t="gradeHint"></p>
+    <div class="wheel" id="wheel" tabindex="0" role="listbox"></div>
+    <button class="cta" id="gradeNext"><span data-t="next"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </section>
+
+  <section class="screen" id="scrVote">
+    <button class="pill-back" id="voteBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="gradeChip"></span></button>
+    <h1 data-t="voteTitle"></h1>
+    <p class="sub" data-t="voteHint"></p>
+    <div class="faces">
+      <button class="face red" data-mood="red">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle class="eye" cx="42" cy="50" r="7"/><circle class="eye" cx="78" cy="50" r="7"/><path class="mouth" d="M36 88q24-22 48 0"/></svg>
+        <span data-t="red"></span>
+      </button>
+      <button class="face yellow" data-mood="yellow">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle class="eye" cx="42" cy="50" r="7"/><circle class="eye" cx="78" cy="50" r="7"/><path class="mouth" d="M38 80h44"/></svg>
+        <span data-t="yellow"></span>
+      </button>
+      <button class="face green" data-mood="green">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle class="eye" cx="42" cy="50" r="7"/><circle class="eye" cx="78" cy="50" r="7"/><path class="mouth" d="M34 72q26 28 52 0"/></svg>
+        <span data-t="green"></span>
+      </button>
+    </div>
+    <button class="other-btn" id="otherOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-t="other"></span></button>
+    <p class="err" id="voteErr" role="alert"></p>
+  </section>
+
+  <section class="screen" id="scrOther">
+    <h1 data-t="otherTitle"></h1>
+    <textarea id="otherText" maxlength="300" rows="4"></textarea>
+    <div class="count"><span id="otherCount">0</span> / 300</div>
+    <div class="row">
+      <button class="ghost" id="otherBack" data-t="back"></button>
+      <button class="cta" id="otherSend"><span data-t="send"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z"/></svg></button>
+    </div>
+    <p class="err" id="otherErr" role="alert"></p>
+  </section>
+
+  <section class="screen" id="scrThanks">
+    <div class="thanks-face" id="thanksFace"></div>
+    <h1 data-t="thanksTitle"></h1>
+    <p class="sub" data-t="thanksText"></p>
+    <div class="thanks-bar"><i id="thanksBar"></i></div>
+  </section>
+</main>
+
+<div class="watermark" id="watermark"></div>
+
+<div class="layer hidden" id="admin">
+  <div class="admin-wrap">
+    <div class="admin-head">
+      <div><h1 data-t="adminTitle"></h1><p class="live"><i></i><span data-t="updated"></span> <span id="adminTime"></span></p></div>
+      <div class="admin-actions"><button class="ghost sm" id="adminRefresh" data-t="refresh"></button><button class="ghost sm" id="adminOut" data-t="signOut"></button></div>
+    </div>
+    <div class="mood-cards" id="moodCards"></div>
+    <div class="panel">
+      <div class="panel-head">
+        <div><h2 data-t="byGrade"></h2><p class="sub sm" data-t="byGradeText"></p></div>
+        <div class="tabs" id="moodTabs">
+          <button data-m="green" class="on"><i class="dot green"></i><span data-t="green"></span></button>
+          <button data-m="yellow"><i class="dot yellow"></i><span data-t="yellow"></span></button>
+          <button data-m="red"><i class="dot red"></i><span data-t="red"></span></button>
+          <button data-m="other"><i class="dot other"></i><span data-t="other"></span></button>
+        </div>
+      </div>
+      <div id="gradeRows"></div>
+    </div>
+    <div class="panel">
+      <h2 data-t="reasons"></h2>
+      <div id="reasonList" class="reasons"></div>
+    </div>
+    <div class="danger"><button class="ghost sm warn" id="adminClear" data-t="clearAll"></button></div>
+  </div>
+</div>
+
+<div class="layer modal hidden" id="signIn">
+  <form class="box" id="signInForm" autocomplete="off" novalidate>
+    <h2 data-t="signInTitle"></h2>
+    <label><span data-t="username"></span><input id="inUser" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
+    <label><span data-t="password"></span><input id="inPass" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" inputmode="text" pattern="[A-Za-z0-9]+"><small data-t="passwordRule"></small></label>
+    <p class="err" id="signInErr" role="alert"></p>
+    <div class="row"><button type="button" class="ghost" id="signInCancel" data-t="cancel"></button><button type="submit" class="cta" id="signInGo"><span data-t="signInBtn"></span></button></div>
+  </form>
+</div>
+
+<div class="layer gate hidden" id="gate">
+  <button class="gate-btn" id="gateBtn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  </button>
+  <h1 data-t="gateBtn" id="gateLabel"></h1>
+  <p class="sub" id="gateText" data-t="gateText"></p>
+</div>
+
+<div class="layer loader hidden" id="loader" aria-hidden="true">
+  <div class="logo" id="logo">
+    <span class="ch" style="--i:0">K</span><span class="ch" style="--i:1">K</span><span class="ch" style="--i:2">F</span><span class="ch" style="--i:3">O</span><span class="ch hl r" style="--i:4">P</span><span class="ch hl o" style="--i:5"><b>O</b><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle class="eye" cx="44" cy="52" r="7"/><circle class="eye" cx="76" cy="52" r="7"/><path class="mouth" d="M38 72q22 24 44 0"/></svg></span><span class="ch hl y" style="--i:6">L</span><span class="ch hl g" style="--i:7">L</span>
+  </div>
+  <div class="logo-line"><i></i></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="wheel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
