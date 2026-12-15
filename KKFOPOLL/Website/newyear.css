@@ -1,0 +1,28 @@
+.ny-confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.ny-confetti i { position: absolute; top: -24px; opacity: .8; animation-name: nyFall; animation-timing-function: linear; animation-iteration-count: infinite; will-change: transform; }
+@keyframes nyFall {
+  from { transform: translate3d(0, -4vh, 0) rotate(0deg); }
+  to { transform: translate3d(var(--sway), 106vh, 0) rotate(var(--spin)); }
+}
+.ny-bit { position: fixed; pointer-events: none; will-change: transform, opacity; }
+
+.ny-tag { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; padding: 9px 18px 9px 14px; border-radius: 999px; background: linear-gradient(180deg, #fffaf0, #fff3d1); box-shadow: inset 0 0 0 1.5px #f3d374, 0 6px 18px rgba(217, 154, 0, .14); font-family: var(--display); font-weight: 600; font-size: 16px; color: #8a6200; white-space: nowrap; }
+.ny-tag svg { width: 18px; height: 18px; fill: #f5b700; animation: nyTwinkle 2.4s ease-in-out infinite; }
+@keyframes nyTwinkle { 50% { transform: rotate(18deg) scale(1.18); } }
+
+.ny-year { font-family: var(--display); font-weight: 700; font-size: clamp(22px, 3vw, 34px); letter-spacing: .34em; padding-left: .34em; background: linear-gradient(90deg, #d99a00, #ffd65a 45%, #d99a00 55%, #ffb020); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 0; transform: translateY(14px); }
+.loader.play .ny-year { animation: nyYear .8s var(--ease) 1.85s forwards, nyShine 2.2s linear 1.85s infinite; }
+@keyframes nyYear { to { opacity: 1; transform: none; } }
+@keyframes nyShine { to { background-position: -200% 0; } }
+
+.thanks-face { position: relative; }
+#scrThanks h1 { background: linear-gradient(90deg, #14163a, #14163a 40%, #d99a00 50%, #14163a 60%, #14163a); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: nyShine 2.6s linear infinite; }
+
+@media (max-width: 760px) {
+  .ny-tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny-confetti { display: none; }
+  .ny-tag svg, .loader.play .ny-year, #scrThanks h1 { animation: none; }
+  .loader.play .ny-year { opacity: 1; transform: none; }
+}
